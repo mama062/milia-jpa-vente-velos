@@ -9,24 +9,12 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "client")
-public class Client {
+public class Client extends Personne {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "ID")
     private Integer id;
-
-    @Column(name = "PRENOM", nullable = false)
-    private String prenom;
-
-    @Column(name = "NOM", nullable = false)
-    private String nom;
-
-    @Column(name = "TELEPHONE")
-    private String telephone;
-
-    @Column(name = "EMAIL", nullable = false)
-    private String email;
 
     @Column(name = "ADRESSE")
     private String adresse;
@@ -46,38 +34,6 @@ public class Client {
 
     public void setId(Integer id) {
         this.id = id;
-    }
-
-    public String getPrenom() {
-        return prenom;
-    }
-
-    public void setPrenom(String prenom) {
-        this.prenom = prenom;
-    }
-
-    public String getNom() {
-        return nom;
-    }
-
-    public void setNom(String nom) {
-        this.nom = nom;
-    }
-
-    public String getTelephone() {
-        return telephone;
-    }
-
-    public void setTelephone(String telephone) {
-        this.telephone = telephone;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
     }
 
     public String getAdresse() {
