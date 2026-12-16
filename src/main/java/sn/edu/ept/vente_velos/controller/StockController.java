@@ -19,10 +19,13 @@ public class StockController {
 
     @GetMapping("/restants")
     public List<Map<String, Object>> stockRestantParProduit() {
-        return jdbcTemplate.queryForList(
+        List<Map<String, Object>> stocks = jdbcTemplate.queryForList(
                 "SELECT PRODUIT_ID AS produitId, SUM(QUANTITE) AS stockRestant "
                         + "FROM production.stock "
                         + "GROUP BY PRODUIT_ID "
                         + "ORDER BY PRODUIT_ID");
+        System.out.println("=== Stock restant par produit ===");
+        stocks.forEach(System.out::println);
+        return stocks;
     }
 }

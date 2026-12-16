@@ -19,6 +19,15 @@ public class EmployeController {
 
     @GetMapping
     public List<Employe> listerEmployes() {
-        return employeRepository.findAll();
+        List<Employe> employes = employeRepository.findAll();
+        System.out.println("=== Liste des employés ===");
+        for (Employe employe : employes) {
+            System.out.println(
+                    "ID=" + employe.getId()
+                            + ", Prénom=" + employe.getPrenom()
+                            + ", Nom=" + employe.getNom()
+                            + ", Email=" + employe.getEmail());
+        }
+        return employes;
     }
 }
