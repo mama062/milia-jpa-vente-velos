@@ -19,6 +19,6 @@ public class ProduitController {
 
     @GetMapping
     public List<Map<String, Object>> listerProduits() {
-        return jdbcTemplate.queryForList("SELECT * FROM produit");
+        return jdbcTemplate.queryForList("SELECT * FROM production.produit");
     }
 }
