@@ -6,9 +6,13 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import lombok.Getter;
+import lombok.Setter;
 
 @Entity
 @Table(name = "employe")
+@Getter
+@Setter
 public class Employe extends Personne {
 
     @Id
@@ -26,35 +30,4 @@ public class Employe extends Personne {
     @JoinColumn(name = "MANAGER_ID")
     private Employe manager;
 
-    public Integer getId() {
-        return id;
-    }
-
-    public void setId(Integer id) {
-        this.id = id;
-    }
-
-    public Byte getActif() {
-        return actif;
-    }
-
-    public void setActif(Byte actif) {
-        this.actif = actif;
-    }
-
-    public Magasin getMagasin() {
-        return magasin;
-    }
-
-    public void setMagasin(Magasin magasin) {
-        this.magasin = magasin;
-    }
-
-    public Employe getManager() {
-        return manager;
-    }
-
-    public void setManager(Employe manager) {
-        this.manager = manager;
-    }
 }

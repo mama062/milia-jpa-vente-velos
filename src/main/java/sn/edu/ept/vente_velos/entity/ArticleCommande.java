@@ -8,9 +8,13 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.MapsId;
 import jakarta.persistence.Table;
 import java.math.BigDecimal;
+import lombok.Getter;
+import lombok.Setter;
 
 @Entity
 @Table(name = "article_commande")
+@Getter
+@Setter
 public class ArticleCommande {
 
     @EmbeddedId
@@ -33,51 +37,4 @@ public class ArticleCommande {
     @Column(name = "REMISE", nullable = false)
     private BigDecimal remise;
 
-    public ArticleCommandeId getId() {
-        return id;
-    }
-
-    public void setId(ArticleCommandeId id) {
-        this.id = id;
-    }
-
-    public Commande getCommande() {
-        return commande;
-    }
-
-    public void setCommande(Commande commande) {
-        this.commande = commande;
-    }
-
-    public Integer getProduitId() {
-        return produitId;
-    }
-
-    public void setProduitId(Integer produitId) {
-        this.produitId = produitId;
-    }
-
-    public Integer getQuantite() {
-        return quantite;
-    }
-
-    public void setQuantite(Integer quantite) {
-        this.quantite = quantite;
-    }
-
-    public BigDecimal getPrixDepart() {
-        return prixDepart;
-    }
-
-    public void setPrixDepart(BigDecimal prixDepart) {
-        this.prixDepart = prixDepart;
-    }
-
-    public BigDecimal getRemise() {
-        return remise;
-    }
-
-    public void setRemise(BigDecimal remise) {
-        this.remise = remise;
-    }
 }

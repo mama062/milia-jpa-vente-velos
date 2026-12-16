@@ -7,9 +7,13 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import java.time.LocalDate;
+import lombok.Getter;
+import lombok.Setter;
 
 @Entity
 @Table(name = "commande")
+@Getter
+@Setter
 public class Commande {
 
     @Id
@@ -40,67 +44,4 @@ public class Commande {
     @JoinColumn(name = "VENDEUR_ID", nullable = false)
     private Employe vendeur;
 
-    public Integer getNumero() {
-        return numero;
-    }
-
-    public void setNumero(Integer numero) {
-        this.numero = numero;
-    }
-
-    public Client getClient() {
-        return client;
-    }
-
-    public void setClient(Client client) {
-        this.client = client;
-    }
-
-    public Byte getStatut() {
-        return statut;
-    }
-
-    public void setStatut(Byte statut) {
-        this.statut = statut;
-    }
-
-    public LocalDate getDateCommande() {
-        return dateCommande;
-    }
-
-    public void setDateCommande(LocalDate dateCommande) {
-        this.dateCommande = dateCommande;
-    }
-
-    public LocalDate getDateLivraisonVoulue() {
-        return dateLivraisonVoulue;
-    }
-
-    public void setDateLivraisonVoulue(LocalDate dateLivraisonVoulue) {
-        this.dateLivraisonVoulue = dateLivraisonVoulue;
-    }
-
-    public LocalDate getDateLivraison() {
-        return dateLivraison;
-    }
-
-    public void setDateLivraison(LocalDate dateLivraison) {
-        this.dateLivraison = dateLivraison;
-    }
-
-    public Magasin getMagasin() {
-        return magasin;
-    }
-
-    public void setMagasin(Magasin magasin) {
-        this.magasin = magasin;
-    }
-
-    public Employe getVendeur() {
-        return vendeur;
-    }
-
-    public void setVendeur(Employe vendeur) {
-        this.vendeur = vendeur;
-    }
 }

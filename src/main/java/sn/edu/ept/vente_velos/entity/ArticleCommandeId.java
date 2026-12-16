@@ -4,8 +4,12 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 import java.io.Serializable;
 import java.util.Objects;
+import lombok.Getter;
+import lombok.Setter;
 
 @Embeddable
+@Getter
+@Setter
 public class ArticleCommandeId implements Serializable {
 
     @Column(name = "NUMERO_COMMANDE")
@@ -13,22 +17,6 @@ public class ArticleCommandeId implements Serializable {
 
     @Column(name = "LIGNE")
     private Integer ligne;
-
-    public Integer getNumeroCommande() {
-        return numeroCommande;
-    }
-
-    public void setNumeroCommande(Integer numeroCommande) {
-        this.numeroCommande = numeroCommande;
-    }
-
-    public Integer getLigne() {
-        return ligne;
-    }
-
-    public void setLigne(Integer ligne) {
-        this.ligne = ligne;
-    }
 
     @Override
     public boolean equals(Object o) {
