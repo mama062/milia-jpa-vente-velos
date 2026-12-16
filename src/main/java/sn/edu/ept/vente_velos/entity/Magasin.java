@@ -1,6 +1,9 @@
 package sn.edu.ept.vente_velos.entity;
 
+import jakarta.persistence.AttributeOverride;
+import jakarta.persistence.AttributeOverrides;
 import jakarta.persistence.Column;
+import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -29,16 +32,13 @@ public class Magasin {
     @Column(name = "EMAIL")
     private String email;
 
-    @Column(name = "ADRESSE")
-    private String adresse;
-
-    @Column(name = "VILLE")
-    private String ville;
-
-    @Column(name = "ETAT")
-    private String etat;
-
-    @Column(name = "CODE_ZIP")
-    private String codeZip;
+    @Embedded
+    @AttributeOverrides({
+            @AttributeOverride(name = "rue", column = @Column(name = "ADRESSE")),
+            @AttributeOverride(name = "ville", column = @Column(name = "VILLE")),
+            @AttributeOverride(name = "etat", column = @Column(name = "ETAT")),
+            @AttributeOverride(name = "codeZip", column = @Column(name = "CODE_ZIP"))
+    })
+    private Adresse adresse;
 
 }
